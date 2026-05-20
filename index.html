@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Animal Husbandry: Broiler Growth Rates</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .custom-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
+
+    <header class="bg-gradient-to-r header-gradient bg-emerald-700 text-white py-8 px-6 shadow-md">
+        <div class="max-w-6xl mx-auto">
+            <span class="text-xs font-bold uppercase tracking-wider bg-emerald-950/40 px-3 py-1 rounded-full">SFH: Animal Husbandry Technology Application</span>
+            <h1 class="text-3xl font-extrabold mt-2">Optimizing Malaysian Poultry Production via Calculus</h1>
+            <p class="text-emerald-100 mt-1 text-sm sm:text-base">Using derivatives $f'(x)$ to determine peak daily weight gain in Broiler Chickens (Ross 308).</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100">
+                <h2 class="text-xl font-bold text-emerald-800 mb-3 flex items-center gap-2">
+                    <span>🐔</span> The Bioscience Problem
+                </h2>
+                <p class="text-sm leading-relaxed text-slate-600 mb-3">
+                    In Malaysian poultry management, feed costs constitute up to <strong>70% of total production costs</strong>. To maximize Feed Conversion Efficiency (FCE), farm managers must know exactly when a broiler's growth rate peaks and when it begins to plateau.
+                </p>
+                <p class="text-sm leading-relaxed text-slate-600">
+                    Harvesting too early means missing out on rapid growth phase potential; harvesting too late means wasting expensive feed on an animal whose growth rate is slowing down.
+                </p>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                    <strong>Data Source Reference:</strong> Baseline parameters adapted from the <em>Ross 308 Broiler Performance Objectives (Aviation/Aviagen)</em> and localized Malaysian climate trials (MARDI).
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100">
+                <h2 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+                    <span>🧮</span> The Mathematical Model
+                </h2>
+                <p class="text-xs text-slate-500 mb-4">
+                    Animal growth typically follows a sigmoidal (S-shaped) <strong>Gompertz Function</strong>.
+                </p>
+                
+                <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Growth Function $f(x)$</span>
+                        <div class="text-sm font-mono font-bold text-emerald-700 mt-1">
+                            f(x) = W_max * e^(-b * e^(-k * x))
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Yields cumulative weight (grams) at day $x$.</p>
+                    </div>
+                    
+                    <div class="border-t border-slate-200 pt-3">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">The Derivative $f'(x)$ (Rate of Change)</span>
+                        <div class="text-sm font-mono font-bold text-indigo-700 mt-1">
+                            f'(x) = f(x) * b * k * e^(-k * x)
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Calculates the precise growth velocity (grams/day) at day $x$.</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-[11px] text-slate-500 bg-amber-50 p-3 rounded-lg border border-amber-200">
+                    <strong>Constants Used (Ross 308 standard):</strong><br>
+                    • $W_{max}$ (Asymptotic weight) = 3500g<br>
+                    • $b$ (Biological constant) = 4.45<br>
+                    • $k$ (Growth rate modifier) = 0.072
+                </div>
+            </div>
+
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Growth Curve vs Daily Velocity</h2>
+                        <p class="text-xs text-slate-500">Click anywhere on the chart line to calculate derivative at that day.</p>
+                    </div>
+                    <span class="text-xs bg-slate-100 px-2.5 py-1 rounded-md font-medium text-slate-600">Cycle: 1
